@@ -42,16 +42,23 @@
       justify-content: center;
       align-items: center;
 
-      padding: 90px 20px 32px;
+      padding: 100px 20px 32px;
     }
 
-    /* DIVINE TOUCH TITLE */
-    .brand {
+    /* DIVINE TOUCH TITLE AND OPENSEA LINK */
+    .brand-header {
       position: absolute;
       top: 30px;
       left: 0;
       width: 100%;
 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .brand {
       color: #39ff14;
 
       font-family: "Courier New", Courier, monospace;
@@ -59,8 +66,28 @@
       font-weight: 400;
 
       letter-spacing: 0.06em;
-      text-align: center;
       line-height: 1.2;
+    }
+
+    .opensea-link {
+      display: inline-block;
+      margin-top: 8px;
+
+      color: #39ff14;
+
+      font-family: "Courier New", Courier, monospace;
+      font-size: clamp(11px, 1.1vw, 14px);
+      font-weight: 400;
+
+      letter-spacing: 0.04em;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+
+      transition: opacity 0.2s ease;
+    }
+
+    .opensea-link:hover {
+      opacity: 0.65;
     }
 
     .art-link {
@@ -111,12 +138,20 @@
 
     @media (max-width: 700px) {
       .landing {
-        padding: 80px 16px 24px;
+        padding: 105px 16px 24px;
+      }
+
+      .brand-header {
+        top: 24px;
       }
 
       .brand {
-        top: 24px;
         font-size: 26px;
+      }
+
+      .opensea-link {
+        font-size: 11px;
+        margin-top: 8px;
       }
 
       .art-link {
@@ -139,7 +174,18 @@
 
   <main class="landing">
 
-    <h1 class="brand">DIVINE TOUCH</h1>
+    <header class="brand-header">
+      <h1 class="brand">DIVINE TOUCH</h1>
+
+      <a
+        class="opensea-link"
+        href="https://opensea.io/collection/the-one-in-us-69883024"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        VIEW COLLECTION ON OPENSEA
+      </a>
+    </header>
 
     <a
       class="art-link"
@@ -206,7 +252,5 @@
     }, 300);
   </script>
 
-</body>
-</html>
 </body>
 </html>
