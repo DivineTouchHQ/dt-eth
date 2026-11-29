@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Divine Touch</title>
+  <title>The One in Us — Divine Touch</title>
 
   <style>
     * {
@@ -14,157 +14,258 @@
       padding: 0;
     }
 
+    :root {
+      --green: #39ff14;
+      --black: #000000;
+      --line: #12350c;
+    }
+
     html,
     body {
-      width: 100%;
       min-height: 100%;
-      background: #000;
+      background: var(--black);
     }
 
     body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-
+      color: var(--green);
       font-family: "Courier New", Courier, monospace;
-      overflow-x: hidden;
     }
 
-    .landing {
+    main {
+      width: min(1100px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 56px 0 100px;
+    }
+
+    .header {
+      margin-bottom: 44px;
+    }
+
+    h1 {
+      font-size: clamp(23px, 3.4vw, 39px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 26px;
+    }
+
+    .manifesto {
+      max-width: 1000px;
+      font-size: clamp(14px, 1.5vw, 16px);
+      line-height: 1.65;
+    }
+
+    .manifesto p + p {
+      margin-top: 17px;
+    }
+
+    .ledger-header,
+    .piece {
+      display: grid;
+      grid-template-columns:
+        16px
+        36px
+        104px
+        minmax(115px, 1.2fr)
+        minmax(125px, .85fr)
+        minmax(125px, 1fr)
+        65px;
+
+      gap: 12px;
+      align-items: center;
+    }
+
+    .ledger-header {
+      padding: 0 12px 12px;
+      border-bottom: 1px solid var(--green);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .piece {
       position: relative;
-
-      width: 100%;
-      min-height: 100vh;
-
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-
-      padding: 100px 20px 32px;
-    }
-
-    /* DIVINE TOUCH TITLE AND OPENSEA LINK */
-    .brand-header {
-      position: absolute;
-      top: 30px;
-      left: 0;
-      width: 100%;
-
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .brand {
-      color: #39ff14;
-
-      font-family: "Courier New", Courier, monospace;
-      font-size: clamp(26px, 3vw, 42px);
-      font-weight: 400;
-
-      letter-spacing: 0.06em;
-      line-height: 1.2;
-    }
-
-    .opensea-link {
-      display: inline-block;
-      margin-top: 8px;
-
-      color: #39ff14;
-
-      font-family: "Courier New", Courier, monospace;
-      font-size: clamp(11px, 1.1vw, 14px);
-      font-weight: 400;
-
-      letter-spacing: 0.04em;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-
-      transition: opacity 0.2s ease;
-    }
-
-    .opensea-link:hover {
-      opacity: 0.65;
-    }
-
-    .art-link {
-      display: block;
-      width: min(76vw, 760px);
-
+      min-height: 124px;
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--green);
       text-decoration: none;
       cursor: pointer;
+
+      transition:
+        background 120ms,
+        text-shadow 120ms,
+        border-color 120ms;
     }
 
-    .artwork {
-      display: block;
+    .piece:hover,
+    .piece:focus-visible {
+      background: #071005;
+      border-bottom-color: var(--green);
 
+      text-shadow:
+        0 0 5px var(--green),
+        0 0 12px rgba(57, 255, 20, .4);
+    }
+
+    .piece:focus-visible {
+      outline: 1px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .selector,
+    .enter {
+      opacity: 0;
+      transition: opacity 120ms;
+    }
+
+    .piece:hover .selector,
+    .piece:hover .enter,
+    .piece:focus-visible .selector,
+    .piece:focus-visible .enter {
+      opacity: 1;
+    }
+
+    .art {
+      width: 104px;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #030703;
+    }
+
+    .art img {
       width: 100%;
-      max-height: 72vh;
-
+      height: 100%;
       object-fit: contain;
-
-      background: #000;
-
-      user-select: none;
-      -webkit-user-drag: none;
+      display: block;
     }
 
-    .tagline {
-      margin-top: 24px;
+    .art img[hidden] {
+      display: none;
+    }
 
-      color: #39ff14;
-
-      font-size: clamp(14px, 1.6vw, 20px);
-      font-weight: 400;
-
-      letter-spacing: 0.02em;
+    .art-placeholder {
+      font-size: 10px;
       text-align: center;
       line-height: 1.4;
+      padding: 6px;
     }
 
-    .tagline-secondary {
-      display: block;
-      margin-top: 10px;
-
-      font-size: clamp(11px, 1.1vw, 14px);
-      font-weight: 400;
-
-      letter-spacing: 0.01em;
-      line-height: 1.5;
+    .name {
+      font-size: 16px;
+      text-transform: uppercase;
     }
 
-    @media (max-width: 700px) {
-      .landing {
-        padding: 105px 16px 24px;
+    .price {
+      white-space: nowrap;
+      font-size: 14px;
+    }
+
+    .collector {
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+
+    .enter {
+      text-align: right;
+      font-size: 12px;
+    }
+
+    .owned .collector {
+      color: #a3cb96;
+    }
+
+    @media (max-width: 850px) {
+      main {
+        width: calc(100% - 28px);
+        padding: 36px 0 70px;
       }
 
-      .brand-header {
-        top: 24px;
+      .header {
+        margin-bottom: 32px;
       }
 
-      .brand {
-        font-size: 26px;
+      .ledger-header {
+        display: none;
       }
 
-      .opensea-link {
-        font-size: 11px;
-        margin-top: 8px;
+      .piece {
+        grid-template-columns:
+          78px
+          26px
+          minmax(0, 1fr)
+          auto;
+
+        grid-template-areas:
+          "art number name price"
+          "art . collector collector";
+
+        gap: 7px;
+        min-height: 96px;
+        padding: 9px 3px;
       }
 
-      .art-link {
-        width: 92vw;
+      .art {
+        grid-area: art;
+        width: 78px;
+        height: 78px;
+        grid-row: 1 / 3;
       }
 
-      .artwork {
-        max-height: 68vh;
+      .selector,
+      .enter {
+        display: none;
       }
 
-      .tagline {
-        margin-top: 18px;
+      .number {
+        grid-area: number;
+        font-size: 12px;
+      }
+
+      .name {
+        grid-area: name;
         font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+
+      .price {
+        grid-area: price;
+        text-align: right;
+        font-size: 12px;
+        white-space: normal;
+        max-width: 108px;
+      }
+
+      .collector {
+        grid-area: collector;
+        font-size: 11px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .piece {
+        grid-template-columns:
+          64px
+          22px
+          minmax(0, 1fr)
+          auto;
+      }
+
+      .art {
+        width: 64px;
+        height: 64px;
+      }
+
+      .name {
+        font-size: 12px;
+      }
+
+      .price {
+        font-size: 11px;
+        max-width: 82px;
       }
     }
   </style>
@@ -172,84 +273,282 @@
 
 <body>
 
-  <main class="landing">
+  <main>
 
-    <header class="brand-header">
-      <h1 class="brand">DIVINE TOUCH</h1>
+    <header class="header">
 
-      <a
-        class="opensea-link"
-        href="https://opensea.io/collection/the-one-in-us-69883024"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        VIEW COLLECTION ON OPENSEA
-      </a>
+      <h1>
+        Introducing 'The One in Us...': Divine Touch's Genesis collection of 15 1/1 Collector Package NFTs.
+      </h1>
+
+      <div class="manifesto">
+
+        <p>
+          Each piece explores an archetype of the human collective; The ONE that lives in ALL of us.  Together they make up humanity as a whole, united by the cosmic thread that connects us all, indiscriminatory of country of origin, sexuality, race, belief system, and everything else.
+        </p>
+
+        <p>
+          No two pieces are the same, as each comes with individual signed physical artwork, personalized handwritten lore and music crafted in the holy name of innovation.
+        </p>
+
+        <p>
+          We are all so unique, but at the same time intrinsically connected through logos, flow, tao, universe, god, whatever you'd like to call it.  This is why the collection is built on one face, wearing different hats.
+        </p>
+
+        <p>
+          The grails of the collection (11-15) include exclusive 1/1 music.  No millions of streams, no mass access.  Just one song, made for one piece, for one human.  Musical pieces are physically shipped via the HI-TEK - GUD TEK medium of a USB stick; my personal middle finger to the music industry!!
+        </p>
+
+        <p>
+          Divine Touch has a catalogue of over 100 complete, art pieces and 80 plus groundbreaking, threadbearing musical productions. In other words, 3-5 years of 1/1 NFT drops and creative IP. Once 'The One in Us . . .' is sold out, the true 1/1s begin ...
+        </p>
+
+      </div>
+
     </header>
 
-    <a
-      class="art-link"
-      href="1inus.html"
-      aria-label="Enter The One in Us"
-    >
-      <img
-        id="cycling-artwork"
-        class="artwork"
-        src="https://raw.githubusercontent.com/DivineTouchHQ/dt-eth/main/the-one-in-us-art/cuban-link.jpg"
-        alt="The One in Us"
-      />
-    </a>
+    <section id="ledger" aria-label="The One in Us collection ledger">
 
-    <p class="tagline">
-      The Originator of Handcrafted Collector Package NFTs
-      <span class="tagline-secondary">
-        You've never felt something like this in your life
-      </span>
-    </p>
+      <div class="ledger-header">
+        <span></span>
+        <span>#</span>
+        <span>Artwork</span>
+        <span>Name</span>
+        <span>Price</span>
+        <span>Collector</span>
+        <span></span>
+      </div>
+
+    </section>
 
   </main>
 
   <script>
-    const base =
-      "https://raw.githubusercontent.com/DivineTouchHQ/dt-eth/main/the-one-in-us-art/";
 
-    const artworks = [
-      base + "cuban-link.jpg",
-      base + "divine.jpg",
-      base + "galactic.jpg",
-      base + "goldmouth.jpg",
-      base + "grassy-knoll.jpg",
-      base + "rasta.jpg",
-      base + "the-artist.jpg",
-      base + "the-cop.jpg",
-      base + "the-durag.jpg",
-      base + "the-fez.jpg",
-      base + "the-fugitive.jpg",
-      base + "the-original.jpg",
-      base + "the-outsider.jpg",
-      base + "the-player.jpg",
-      base + "underwater.jpg"
+    const pieces = [
+
+      {
+        number: "01",
+        name: "The Original",
+        price: "0.12 ETH",
+        collector: "",
+        status: "available",
+        artifactLink: "the-original.html",
+        image: "the-original.jpg"
+      },
+
+      {
+        number: "02",
+        name: "The Outsider",
+        price: "acquired at 0.04 ETH",
+        collector: "jp_moregainz",
+        status: "owned",
+        artifactLink: "the-outsider.html",
+        image: "the-outsider.jpg"
+      },
+
+      {
+        number: "03",
+        name: "The Durag",
+        price: "acquired at 0.04 ETH",
+        collector: "ernestoasch.eth",
+        status: "owned",
+        artifactLink: "the-durag.html",
+        image: "the-durag.jpg"
+      },
+
+      {
+        number: "04",
+        name: "The Cop",
+        price: "acquired at 0.04 ETH",
+        collector: "wallet hidden",
+        status: "owned",
+        artifactLink: "the-cop.html",
+        image: "the-cop.jpg"
+      },
+
+      {
+        number: "05",
+        name: "The Fez",
+        price: "acquired at 0.04 ETH",
+        collector: "metuka.eth",
+        status: "owned",
+        artifactLink: "the-fez.html",
+        image: "the-fez.jpg"
+      },
+
+      {
+        number: "06",
+        name: "Grassy Knoll",
+        price: "0.19 ETH",
+        collector: "",
+        status: "available",
+        artifactLink: "grassy-knoll.html",
+        image: "grassy-knoll.jpg"
+      },
+
+      {
+        number: "07",
+        name: "Rasta",
+        price: "0.19 ETH",
+        collector: "",
+        status: "available",
+        artifactLink: "rasta.html",
+        image: "rasta.jpg"
+      },
+
+      {
+        number: "08",
+        name: "GoldMouth",
+        price: "0.19 ETH",
+        collector: "",
+        status: "available",
+        artifactLink: "goldmouth.html",
+        image: "goldmouth.jpg"
+      },
+
+      {
+        number: "09",
+        name: "Cuban Link",
+        price: "0.19 ETH",
+        collector: "",
+        status: "available",
+        artifactLink: "cuban-link.html",
+        image: "cuban-link.jpg"
+      },
+
+      {
+        number: "10",
+        name: "The Player",
+        price: "acquired at 0.19 ETH",
+        collector: "PeterParkerNFTT",
+        status: "owned",
+        artifactLink: "the-player.html",
+        image: "the-player.jpg"
+      },
+
+      {
+        number: "11",
+        name: "The Fugitive",
+        price: "0.41 ETH",
+        collector: "",
+        status: "available",
+        artifactLink: "fugitive.html",
+        image: "the-fugitive.jpg"
+      },
+
+      {
+        number: "12",
+        name: "Underwater",
+        price: "0.41 ETH",
+        collector: "",
+        status: "available",
+        artifactLink: "underwater.html",
+        image: "underwater.jpg"
+      },
+
+      {
+        number: "13",
+        name: "The Artist",
+        price: "0.41 ETH",
+        collector: "",
+        status: "available",
+        artifactLink: "the-artist.html",
+        image: "the-artist.jpg"
+      },
+
+      {
+        number: "14",
+        name: "Galactic",
+        price: "acquired at 0.55 ETH",
+        collector: "adamweitsman.eth",
+        status: "owned",
+        artifactLink: "galactic.html",
+        image: "galactic.jpg"
+      },
+
+      {
+        number: "15",
+        name: "Divine",
+        price: "0.55 ETH",
+        collector: "",
+        status: "available",
+        artifactLink: "divine.html",
+        image: "divine.jpg"
+      }
+
     ];
 
-    const artworkElement =
-      document.getElementById("cycling-artwork");
+    const ledger = document.getElementById("ledger");
 
-    let currentArtwork = 0;
+    pieces.forEach((piece) => {
 
-    // Preload all 15 artworks
-    artworks.forEach((src) => {
-      const image = new Image();
-      image.src = src;
+      const element = document.createElement("a");
+
+      element.className = `piece ${piece.status}`;
+
+      element.href = piece.artifactLink;
+
+      element.innerHTML = `
+
+        <span class="selector" aria-hidden="true">
+          &gt;
+        </span>
+
+        <span class="number">
+          ${piece.number}
+        </span>
+
+        <span class="art">
+
+          <span class="art-placeholder" hidden>
+            [ARTWORK]
+          </span>
+
+          <img
+            alt="${piece.name} — artwork"
+            loading="lazy"
+            decoding="async"
+          >
+
+        </span>
+
+        <span class="name">
+          ${piece.name}
+        </span>
+
+        <span class="price">
+          ${piece.price}
+        </span>
+
+        <span class="collector">
+          ${piece.status === "available"
+            ? "AVAILABLE"
+            : piece.collector}
+        </span>
+
+        <span class="enter" aria-hidden="true">
+          [ENTER]
+        </span>
+
+      `;
+
+      const img = element.querySelector("img");
+
+      img.addEventListener("error", () => {
+        img.hidden = true;
+
+        element.querySelector(
+          ".art-placeholder"
+        ).hidden = false;
+      });
+
+      img.src = piece.image;
+
+      ledger.appendChild(element);
+
     });
 
-    // Hard-cut to the next artwork every 0.3 seconds
-    setInterval(() => {
-      currentArtwork =
-        (currentArtwork + 1) % artworks.length;
-
-      artworkElement.src =
-        artworks[currentArtwork];
-    }, 300);
   </script>
 
 </body>
