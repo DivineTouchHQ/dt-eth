@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>The One in Us — Divine Touch</title>
+  <title>Divine Touch — The One in Us</title>
 
   <style>
     * {
@@ -16,8 +16,15 @@
 
     :root {
       --green: #39ff14;
+      --soft-green: #b4d6a9;
+      --muted: #72916a;
+      --line: #203b19;
       --black: #000000;
-      --line: #12350c;
+      --panel: #080d06;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     html,
@@ -29,111 +36,173 @@
     body {
       color: var(--green);
       font-family: "Courier New", Courier, monospace;
+      -webkit-font-smoothing: antialiased;
     }
 
     main {
-      width: min(1100px, calc(100% - 40px));
+      width: min(1160px, calc(100% - 64px));
       margin: 0 auto;
-      padding: 56px 0 100px;
+      padding: 75px 0 100px;
     }
 
-    .header {
-      margin-bottom: 44px;
+    /* DIVINE TOUCH HEADER */
+
+    .brand {
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--green);
+      margin-bottom: 55px;
+    }
+
+    .brand-label {
+      font-size: 11px;
+      letter-spacing: 0.35em;
+      margin-bottom: 18px;
+      color: var(--muted);
     }
 
     h1 {
-      font-size: clamp(23px, 3.4vw, 39px);
+      font-size: clamp(42px, 9vw, 108px);
       font-weight: 400;
-      letter-spacing: -0.03em;
-      line-height: 1.25;
-      margin-bottom: 26px;
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+
+      text-shadow:
+        0 0 30px rgba(57, 255, 20, 0.12);
     }
 
+    .collection-title {
+      font-size: clamp(23px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      margin-top: 24px;
+    }
+
+    /* MANIFESTO */
+
     .manifesto {
-      max-width: 1000px;
-      font-size: clamp(14px, 1.5vw, 16px);
-      line-height: 1.65;
+      max-width: 800px;
+      margin: 0 auto 80px;
+      color: var(--soft-green);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .manifesto .intro {
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.6;
+      color: var(--green);
+      margin-bottom: 28px;
     }
 
     .manifesto p + p {
-      margin-top: 17px;
+      margin-top: 24px;
     }
+
+    .manifesto .final-paragraph {
+      border-left: 2px solid var(--green);
+      padding-left: 20px;
+      margin-top: 34px;
+      color: var(--green);
+    }
+
+    /* COLLECTION SECTION */
+
+    .collection-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--green);
+    }
+
+    .collection-heading h2 {
+      font-size: clamp(20px, 3vw, 30px);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+    }
+
+    .collection-heading p {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .collection-count {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    /* LEDGER */
 
     .ledger-header,
     .piece {
       display: grid;
-      grid-template-columns:
-        16px
-        36px
-        104px
-        minmax(115px, 1.2fr)
-        minmax(125px, .85fr)
-        minmax(125px, 1fr)
-        65px;
 
-      gap: 12px;
+      grid-template-columns:
+        40px
+        144px
+        minmax(0, 1.2fr)
+        155px
+        minmax(0, 1fr)
+        68px;
+
+      gap: 20px;
       align-items: center;
     }
 
     .ledger-header {
-      padding: 0 12px 12px;
-      border-bottom: 1px solid var(--green);
-      font-size: 12px;
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--line);
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: .08em;
+      letter-spacing: 0.16em;
+      color: var(--muted);
     }
 
     .piece {
       position: relative;
-      min-height: 124px;
-      padding: 12px;
+      padding: 18px 16px;
+      min-height: 180px;
       border-bottom: 1px solid var(--line);
       color: var(--green);
       text-decoration: none;
-      cursor: pointer;
 
       transition:
-        background 120ms,
-        text-shadow 120ms,
-        border-color 120ms;
+        background 180ms ease,
+        border-color 180ms ease;
     }
 
     .piece:hover,
     .piece:focus-visible {
-      background: #071005;
+      background: var(--panel);
       border-bottom-color: var(--green);
-
-      text-shadow:
-        0 0 5px var(--green),
-        0 0 12px rgba(57, 255, 20, .4);
     }
 
     .piece:focus-visible {
       outline: 1px solid var(--green);
-      outline-offset: 2px;
+      outline-offset: 3px;
     }
 
-    .selector,
-    .enter {
-      opacity: 0;
-      transition: opacity 120ms;
+    .number {
+      color: var(--muted);
+      font-size: 13px;
     }
 
-    .piece:hover .selector,
-    .piece:hover .enter,
-    .piece:focus-visible .selector,
-    .piece:focus-visible .enter {
-      opacity: 1;
-    }
+    /* ARTWORK */
 
     .art {
-      width: 104px;
-      height: 104px;
+      position: relative;
       display: grid;
       place-items: center;
+      width: 144px;
+      height: 144px;
       overflow: hidden;
+      background: #080808;
       border: 1px solid var(--line);
-      background: #030703;
     }
 
     .art img {
@@ -141,6 +210,11 @@
       height: 100%;
       object-fit: contain;
       display: block;
+      transition: transform 250ms ease;
+    }
+
+    .piece:hover .art img {
+      transform: scale(1.045);
     }
 
     .art img[hidden] {
@@ -148,44 +222,187 @@
     }
 
     .art-placeholder {
+      color: var(--muted);
       font-size: 10px;
       text-align: center;
-      line-height: 1.4;
-      padding: 6px;
     }
 
+    /* PIECE DETAILS */
+
     .name {
-      font-size: 16px;
+      min-width: 0;
+      font-size: 19px;
+      line-height: 1.4;
       text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .edition {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      margin-top: 7px;
+    }
+
+    .grail-label {
+      display: inline-block;
+      color: var(--green);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      margin-top: 10px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 3px;
     }
 
     .price {
-      white-space: nowrap;
-      font-size: 14px;
+      font-size: 17px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .owned .price {
+      color: var(--muted);
+      font-size: 12px;
     }
 
     .collector {
+      min-width: 0;
+      font-size: 13px;
       overflow-wrap: anywhere;
-      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .owned .collector {
+      color: var(--soft-green);
+    }
+
+    .available .collector {
+      color: var(--green);
+      font-size: 11px;
+      letter-spacing: 0.08em;
     }
 
     .enter {
       text-align: right;
-      font-size: 12px;
+      font-size: 11px;
+      color: var(--green);
+      transition: text-shadow 150ms ease;
     }
 
-    .owned .collector {
-      color: #a3cb96;
+    .piece:hover .enter {
+      text-shadow:
+        0 0 6px var(--green),
+        0 0 14px var(--green);
     }
 
-    @media (max-width: 850px) {
+    /* FOOTER */
+
+    footer {
+      margin-top: 65px;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    /* TABLET */
+
+    @media (max-width: 950px) {
+
       main {
-        width: calc(100% - 28px);
-        padding: 36px 0 70px;
+        width: calc(100% - 40px);
       }
 
-      .header {
+      .ledger-header,
+      .piece {
+        grid-template-columns:
+          25px
+          112px
+          minmax(0, 1fr)
+          115px
+          minmax(0, 1fr)
+          50px;
+
+        gap: 12px;
+      }
+
+      .art {
+        width: 112px;
+        height: 112px;
+      }
+
+      .piece {
+        min-height: 145px;
+      }
+
+      .name {
+        font-size: 16px;
+      }
+
+      .price {
+        font-size: 14px;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+
+      main {
+        width: calc(100% - 32px);
+        padding: 42px 0 60px;
+      }
+
+      .brand {
         margin-bottom: 32px;
+        padding-bottom: 25px;
+      }
+
+      .brand-label {
+        font-size: 9px;
+      }
+
+      h1 {
+        font-size: clamp(38px, 10.5vw, 72px);
+      }
+
+      .collection-title {
+        margin-top: 17px;
+      }
+
+      .manifesto {
+        font-size: 13px;
+        line-height: 1.8;
+        margin-bottom: 55px;
+      }
+
+      .manifesto .intro {
+        font-size: 17px;
+      }
+
+      .manifesto p + p {
+        margin-top: 20px;
+      }
+
+      .manifesto .final-paragraph {
+        padding-left: 14px;
+      }
+
+      .collection-heading {
+        gap: 12px;
+      }
+
+      .collection-heading h2 {
+        font-size: 20px;
+      }
+
+      .collection-count {
+        font-size: 10px;
       }
 
       .ledger-header {
@@ -194,69 +411,90 @@
 
       .piece {
         grid-template-columns:
-          78px
-          26px
+          100px
           minmax(0, 1fr)
           auto;
 
         grid-template-areas:
-          "art number name price"
-          "art . collector collector";
+          "art number number"
+          "art name price"
+          "art collector enter";
 
-        gap: 7px;
-        min-height: 96px;
-        padding: 9px 3px;
+        gap: 7px 13px;
+        padding: 18px 0;
+        min-height: 138px;
       }
 
       .art {
         grid-area: art;
-        width: 78px;
-        height: 78px;
-        grid-row: 1 / 3;
-      }
-
-      .selector,
-      .enter {
-        display: none;
+        width: 100px;
+        height: 100px;
       }
 
       .number {
         grid-area: number;
-        font-size: 12px;
+        font-size: 10px;
       }
 
       .name {
         grid-area: name;
         font-size: 14px;
-        overflow-wrap: anywhere;
+      }
+
+      .edition {
+        font-size: 9px;
+        margin-top: 4px;
+      }
+
+      .grail-label {
+        font-size: 9px;
+        margin-top: 4px;
       }
 
       .price {
         grid-area: price;
         text-align: right;
         font-size: 12px;
-        white-space: normal;
-        max-width: 108px;
+        max-width: 88px;
+      }
+
+      .owned .price {
+        font-size: 10px;
       }
 
       .collector {
         grid-area: collector;
-        font-size: 11px;
+        font-size: 10px;
+      }
+
+      .available .collector {
+        font-size: 10px;
+      }
+
+      .enter {
+        grid-area: enter;
+        font-size: 10px;
+      }
+
+      footer {
+        font-size: 9px;
       }
     }
 
     @media (max-width: 360px) {
+
       .piece {
         grid-template-columns:
-          64px
-          22px
+          76px
           minmax(0, 1fr)
           auto;
+
+        gap: 6px 9px;
       }
 
       .art {
-        width: 64px;
-        height: 64px;
+        width: 76px;
+        height: 76px;
       }
 
       .name {
@@ -265,9 +503,21 @@
 
       .price {
         font-size: 11px;
-        max-width: 82px;
+        max-width: 72px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+
   </style>
 </head>
 
@@ -275,51 +525,85 @@
 
   <main>
 
-    <header class="header">
+    <!-- DIVINE TOUCH -->
 
-      <h1>
-        Introducing 'The One in Us...': Divine Touch's Genesis collection of 15 1/1 Collector Package NFTs.
-      </h1>
+    <header class="brand">
 
-      <div class="manifesto">
-
-        <p>
-          Each piece explores an archetype of the human collective; The ONE that lives in ALL of us.  Together they make up humanity as a whole, united by the cosmic thread that connects us all, indiscriminatory of country of origin, sexuality, race, belief system, and everything else.
-        </p>
-
-        <p>
-          No two pieces are the same, as each comes with individual signed physical artwork, personalized handwritten lore and music crafted in the holy name of innovation.
-        </p>
-
-        <p>
-          We are all so unique, but at the same time intrinsically connected through logos, flow, tao, universe, god, whatever you'd like to call it.  This is why the collection is built on one face, wearing different hats.
-        </p>
-
-        <p>
-          The grails of the collection (11-15) include exclusive 1/1 music.  No millions of streams, no mass access.  Just one song, made for one piece, for one human.  Musical pieces are physically shipped via the HI-TEK - GUD TEK medium of a USB stick; my personal middle finger to the music industry!!
-        </p>
-
-        <p>
-          Divine Touch has a catalogue of over 100 complete, human made art pieces and 80 plus groundbreaking, threadbearing human made musical productions. In other words, 3-5 years of 1/1 NFT drops and creative IP. Once 'The One in Us . . .' is sold out, the true 1/1s begin ...
-        </p>
-
+      <div class="brand-label">
+        0712333 / GENESIS
       </div>
+
+      <h1>DIVINE TOUCH</h1>
+
+      <h2 class="collection-title">
+        The One in Us . . .
+      </h2>
 
     </header>
 
-    <section id="ledger" aria-label="The One in Us collection ledger">
+    <!-- MANIFESTO -->
+
+    <section class="manifesto">
+
+      <p class="intro">
+        Introducing 'The One in Us...': Divine Touch's Genesis collection of 15 1/1 Collector Package NFTs.
+      </p>
+
+      <p>
+        Each piece explores an archetype of the human collective; The ONE that lives in ALL of us.  Together they make up humanity as a whole, united by the cosmic thread that connects us all, indiscriminatory of country of origin, sexuality, race, belief system, and everything else.
+      </p>
+
+      <p>
+        No two pieces are the same, as each comes with individual signed physical artwork, personalized handwritten lore and music crafted in the holy name of innovation.
+      </p>
+
+      <p>
+        We are all so unique, but at the same time intrinsically connected through logos, flow, tao, universe, god, whatever you'd like to call it.  This is why the collection is built on one face, wearing different hats.
+      </p>
+
+      <p>
+        The grails of the collection (11-15) include exclusive 1/1 music.  No millions of streams, no mass access.  Just one song, made for one piece, for one human.  Musical pieces are physically shipped via the HI-TEK - GUD TEK medium of a USB stick; my personal middle finger to the music industry!!
+      </p>
+
+      <p class="final-paragraph">
+        Divine Touch has a catalogue of over 100 complete, art pieces and 80 plus groundbreaking, threadbearing musical productions. In other words, 3-5 years of 1/1 NFT drops and creative IP. Once 'The One in Us . . .' is sold out, the true 1/1s begin ...
+      </p>
+
+    </section>
+
+    <!-- COLLECTION LEDGER -->
+
+    <section id="ledger" aria-label="Genesis collection ledger">
+
+      <div class="collection-heading">
+
+        <div>
+          <p>DIVINE TOUCH / 001</p>
+          <h2>THE GENESIS LEDGER</h2>
+        </div>
+
+        <div class="collection-count">
+          15 ORIGINAL 1/1s<br>
+          <span id="availability-count"></span>
+        </div>
+
+      </div>
 
       <div class="ledger-header">
-        <span></span>
         <span>#</span>
-        <span>Artwork</span>
-        <span>Name</span>
+        <span>Artifact</span>
+        <span>Title</span>
         <span>Price</span>
-        <span>Collector</span>
+        <span>Collector / Status</span>
         <span></span>
       </div>
 
     </section>
+
+    <footer>
+      <span>DIVINE TOUCH</span>
+      <span>0712333</span>
+    </footer>
 
   </main>
 
@@ -481,19 +765,25 @@
 
     const ledger = document.getElementById("ledger");
 
+    const availableCount = pieces.filter(
+      piece => piece.status === "available"
+    ).length;
+
+    document.getElementById(
+      "availability-count"
+    ).textContent = `${availableCount} AVAILABLE`;
+
     pieces.forEach((piece) => {
 
       const element = document.createElement("a");
+
+      const isGrail = Number(piece.number) >= 11;
 
       element.className = `piece ${piece.status}`;
 
       element.href = piece.artifactLink;
 
       element.innerHTML = `
-
-        <span class="selector" aria-hidden="true">
-          &gt;
-        </span>
 
         <span class="number">
           ${piece.number}
@@ -502,11 +792,11 @@
         <span class="art">
 
           <span class="art-placeholder" hidden>
-            [ARTWORK]
+            [ARTIFACT]
           </span>
 
           <img
-            alt="${piece.name} — artwork"
+            alt="${piece.name} — Divine Touch"
             loading="lazy"
             decoding="async"
           >
@@ -514,7 +804,17 @@
         </span>
 
         <span class="name">
+
           ${piece.name}
+
+          <span class="edition">
+            1/1 — ${piece.number}/15
+          </span>
+
+          ${isGrail
+            ? '<span class="grail-label">GRAIL</span>'
+            : ''}
+
         </span>
 
         <span class="price">
@@ -522,13 +822,15 @@
         </span>
 
         <span class="collector">
+
           ${piece.status === "available"
-            ? "AVAILABLE"
+            ? "● AVAILABLE"
             : piece.collector}
+
         </span>
 
-        <span class="enter" aria-hidden="true">
-          [ENTER]
+        <span class="enter">
+          [VIEW]
         </span>
 
       `;
@@ -536,11 +838,13 @@
       const img = element.querySelector("img");
 
       img.addEventListener("error", () => {
+
         img.hidden = true;
 
         element.querySelector(
           ".art-placeholder"
         ).hidden = false;
+
       });
 
       img.src = "the-one-in-us-art/" + piece.image;
