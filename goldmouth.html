@@ -1,98 +1,511 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GoldMouth — Divine Touch</title>
+
+  <title>Rasta — Divine Touch</title>
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
-    body { font-family: "Courier New", Courier, monospace; color: #39ff14; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    .artifact-page {
-      width: 100vw;
-      height: 100vh;
+    :root {
+      --green: #39ff14;
+      --soft-green: #b4d6a9;
+      --muted: #72916a;
+      --line: #203b19;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      background: #000;
+    }
+
+    body {
+      font-family: "Courier New", Courier, monospace;
+      color: var(--green);
+    }
+
+    .page {
+      width: min(1150px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 26px 0 35px;
+    }
+
+    /* NAVIGATION */
+
+    .navigation {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      gap: clamp(35px, 7vw, 110px);
-      padding: 40px;
+      gap: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 30px;
+      font-size: 11px;
+      letter-spacing: .06em;
     }
-
-    .artwork {
-      width: min(34vw, 420px);
-      max-height: 70vh;
-      object-fit: contain;
-      display: block;
-    }
-
-    .info {
-      width: min(38vw, 480px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .name {
-      font-size: clamp(24px, 3vw, 44px);
-      font-weight: 400;
-      margin-bottom: 22px;
-      text-transform: uppercase;
-    }
-
-    .description {
-      font-size: clamp(14px, 1.5vw, 20px);
-      line-height: 1.5;
-      margin-bottom: 24px;
-    }
-
-    .price { font-size: clamp(18px, 2vw, 28px); }
 
     .back {
-      position: fixed;
-      left: 24px;
-      bottom: 20px;
-      color: #39ff14;
+      color: var(--green);
       text-decoration: none;
-      font-size: 13px;
     }
 
     .back:hover {
-      text-shadow: 0 0 5px #39ff14, 0 0 10px #39ff14;
+      text-shadow: 0 0 8px var(--green);
     }
 
-    @media (max-width: 700px) {
-      .artifact-page { gap: 22px; padding: 20px; }
-      .artwork { width: 44vw; max-height: 55vh; }
-      .info { width: 42vw; }
-      .name { font-size: 18px; margin-bottom: 14px; }
-      .description { font-size: 12px; margin-bottom: 16px; }
-      .price { font-size: 15px; }
-      .back { left: 16px; bottom: 14px; font-size: 11px; }
+    .brand {
+      color: var(--muted);
     }
+
+    /* ARTIFACT LAYOUT */
+
+    .artifact-page {
+      display: grid;
+      grid-template-columns:
+        minmax(0, .9fr)
+        minmax(0, 1.1fr);
+
+      align-items: start;
+      gap: clamp(30px, 5vw, 65px);
+    }
+
+    .visual {
+      position: sticky;
+      top: 25px;
+    }
+
+    .artwork {
+      display: block;
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+    }
+
+    .artwork-caption {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .08em;
+    }
+
+    /* ARTIFACT INFORMATION */
+
+    .info {
+      min-width: 0;
+    }
+
+    .edition {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .12em;
+      margin-bottom: 8px;
+    }
+
+    .name {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 400;
+      letter-spacing: -.06em;
+      line-height: 1.1;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .description {
+      color: var(--soft-green);
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    /* ACQUISITION */
+
+    .acquisition {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 23px;
+    }
+
+    .price {
+      font-size: clamp(23px, 3vw, 32px);
+      white-space: nowrap;
+      letter-spacing: -.04em;
+    }
+
+    .status {
+      font-size: 10px;
+      letter-spacing: .1em;
+      margin-top: 4px;
+    }
+
+    .purchase {
+      display: inline-block;
+      padding: 13px 17px;
+      background: var(--green);
+      border: 1px solid var(--green);
+      color: #000;
+      text-decoration: none;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      line-height: 1.4;
+
+      transition:
+        background 150ms ease,
+        color 150ms ease,
+        box-shadow 150ms ease;
+    }
+
+    .purchase:hover {
+      background: #000;
+      color: var(--green);
+      box-shadow: 0 0 15px rgba(57, 255, 20, .15);
+    }
+
+    .purchase:focus-visible,
+    .back:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 4px;
+    }
+
+    /* COLLECTOR PACKAGE */
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: .05em;
+      margin-bottom: 4px;
+    }
+
+    .package-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .package-item h3 {
+      font-size: 13px;
+      font-weight: 400;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .package-item p {
+      color: var(--soft-green);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .package-item ul {
+      list-style: none;
+      margin-top: 5px;
+    }
+
+    .package-item li {
+      position: relative;
+      padding-left: 13px;
+      color: var(--soft-green);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .package-item li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+    }
+
+    /* COLLECTOR PRIVILEGES */
+
+    .privileges {
+      margin-top: 16px;
+    }
+
+    .privileges h3 {
+      font-size: 12px;
+      font-weight: 400;
+      margin-bottom: 5px;
+      letter-spacing: .06em;
+    }
+
+    .privileges p {
+      font-size: 12px;
+      color: var(--soft-green);
+      line-height: 1.65;
+    }
+
+    /* FOOTER */
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .05em;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 750px) {
+
+      .page {
+        width: calc(100% - 32px);
+        padding: 18px 0 25px;
+      }
+
+      .navigation {
+        font-size: 10px;
+        margin-bottom: 20px;
+      }
+
+      .artifact-page {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .visual {
+        position: static;
+      }
+
+      .artwork {
+        width: 100%;
+        max-height: 44vh;
+      }
+
+      .artwork-caption {
+        margin-top: 8px;
+      }
+
+      .name {
+        font-size: 34px;
+      }
+
+      .description {
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+
+      .acquisition {
+        margin-bottom: 18px;
+      }
+
+      .purchase {
+        font-size: 11px;
+        padding: 11px 12px;
+      }
+
+      .price {
+        font-size: 24px;
+      }
+
+      .package-item {
+        padding: 10px 0;
+      }
+
+      .package-item p,
+      .package-item li {
+        font-size: 12px;
+      }
+
+      footer {
+        font-size: 9px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+
   </style>
 </head>
 
 <body>
 
-  <main class="artifact-page">
+  <main class="page">
 
-    <img
-      class="artwork"
-      src="https://raw.githubusercontent.com/DivineTouchHQ/dt-eth/main/the-one-in-us-art/goldmouth.jpg"
-      alt="GoldMouth"
-    />
+    <nav class="navigation">
 
-    <section class="info">
-      <h1 class="name">GoldMouth</h1>
-      <p class="description">The one in us that stays dripped out.</p>
-      <p class="price">0.19 ETH</p>
-    </section>
+      <a class="back" href="index.html">
+        &larr; THE ONE IN US
+      </a>
+
+      <span class="brand">
+        DIVINE TOUCH / 0712333
+      </span>
+
+    </nav>
+
+    <div class="artifact-page">
+
+      <!-- ARTWORK -->
+
+      <div class="visual">
+
+        <img
+          class="artwork"
+          src="the-one-in-us-art/rasta.jpg"
+          alt="Rasta — Divine Touch"
+        />
+
+        <div class="artwork-caption">
+          <span>THE ONE IN US . . .</span>
+          <span>07 / 15</span>
+        </div>
+
+      </div>
+
+      <!-- ARTIFACT INFORMATION -->
+
+      <section class="info">
+
+        <p class="edition">
+          GENESIS / 07 OF 15 / 1 OF 1
+        </p>
+
+        <h1 class="name">
+          Rasta
+        </h1>
+
+        <p class="description">
+          The one in us that honors ancestors.
+        </p>
+
+        <!-- PRICE AND PURCHASE -->
+
+        <div class="acquisition">
+
+          <div>
+            <p class="price">0.19 ETH</p>
+            <p class="status">● AVAILABLE</p>
+          </div>
+
+          <a
+            class="purchase"
+            href="https://opensea.io/item/ethereum/0x4dd10f30e6a7883873ccae0c495f4a7e236ad924/10"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ACQUIRE ON OPENSEA ↗
+          </a>
+
+        </div>
+
+        <!-- COLLECTOR PACKAGE -->
+
+        <section class="package">
+
+          <h2 class="section-title">
+            THE COLLECTOR PACKAGE
+          </h2>
+
+          <div class="package-item">
+
+            <h3>01 / Artwork</h3>
+
+            <ul>
+              <li>1/1 Rasta NFT</li>
+              <li>
+                1/1 hand-signed physical canvas artwork
+                of Rasta
+              </li>
+            </ul>
+
+          </div>
+
+          <div class="package-item">
+
+            <h3>02 / Music</h3>
+
+            <p>
+              1/10 edition of 'The One in Us',
+              including both the original vocal version
+              and instrumental version.
+            </p>
+
+          </div>
+
+          <div class="package-item">
+
+            <h3>03 / Handwritten Literature</h3>
+
+            <p>
+              1/1 handwritten brochure containing the
+              personalized lore of Rasta and
+              handwritten lyrics to 'The One in Us'.
+            </p>
+
+          </div>
+
+          <div class="package-item">
+
+            <h3>04 / Digital Archive — USB</h3>
+
+            <ul>
+              <li>High-resolution artwork JPEG</li>
+              <li>Original vocal and instrumental music files</li>
+              <li>Digital lore and lyrics</li>
+              <li>
+                Instructions for importing the music into
+                Apple Music or Spotify for personal listening
+              </li>
+              <li>
+                On-chain provenance records for the artwork,
+                music, physical items and all other
+                components of the collector package
+              </li>
+            </ul>
+
+          </div>
+
+        </section>
+
+        <!-- COLLECTOR PRIVILEGES -->
+
+        <section class="privileges">
+
+          <h3>COLLECTOR PRIVILEGES</h3>
+
+          <p>
+            Access to the Divine Touch collector mailing
+            list, early updates and unreleased music.
+          </p>
+
+        </section>
+
+      </section>
+
+    </div>
+
+    <footer>
+      <span>DIVINE TOUCH</span>
+      <span>ETHEREUM / GENESIS / 07</span>
+    </footer>
 
   </main>
-
-  <a class="back" href="1inus.html">← THE ONE IN US</a>
 
 </body>
 </html>
