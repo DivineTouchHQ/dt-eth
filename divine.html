@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -239,24 +240,57 @@
       color: var(--muted);
     }
 
-    /* EXCLUSIVE 1/1 MUSIC */
+    /* THE DIVINE TRILOGY */
 
     .exclusive {
       border-left: 2px solid var(--green);
       padding-left: 12px;
+      padding-right: 12px;
       background: rgba(57, 255, 20, .025);
     }
 
-    .exclusive .song-title {
+    .exclusive .trilogy-title {
       color: var(--green);
-      font-size: 17px;
-      margin-bottom: 5px;
+      font-size: 19px;
+      letter-spacing: -.04em;
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tracklist {
+      margin: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .track {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) 30px;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .track-number {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .track-title {
+      color: var(--green);
+      font-size: 15px;
+    }
+
+    .track-edition {
+      color: var(--muted);
+      font-size: 10px;
+      text-align: right;
     }
 
     .exclusive .music-statement {
       color: var(--green);
       font-size: 11px;
-      margin-top: 7px;
+      margin-top: 10px;
     }
 
     /* COLLECTOR PRIVILEGES */
@@ -357,6 +391,19 @@
 
       .exclusive {
         padding-left: 12px;
+        padding-right: 10px;
+      }
+
+      .exclusive .trilogy-title {
+        font-size: 18px;
+      }
+
+      .track {
+        padding: 9px 0;
+      }
+
+      .track-title {
+        font-size: 14px;
       }
 
       footer {
@@ -418,7 +465,7 @@
         </p>
 
         <span class="grail">
-          GENESIS GRAIL
+          GENESIS GRAIL / EXCLUSIVE TRILOGY
         </span>
 
         <h1 class="name">
@@ -471,23 +518,52 @@
 
           </div>
 
+          <!-- EXCLUSIVE MUSICAL TRILOGY -->
+
           <div class="package-item exclusive">
 
             <h3>02 / Exclusive 1/1 Music</h3>
 
-            <p class="song-title">
-              'Divine Touch'
+            <p class="trilogy-title">
+              THE DIVINE TRILOGY
             </p>
 
             <p>
-              An exclusive 1/1 musical composition crafted
-              for this artifact, reserved for its collector.
-              Includes the original vocal version and
-              instrumental version.
+              The final grail of the Genesis collection
+              includes not one, but THREE original 1/1
+              musical compositions, reserved exclusively
+              for the collector of Divine.
+            </p>
+
+            <div class="tracklist">
+
+              <div class="track">
+                <span class="track-number">1/3</span>
+                <span class="track-title">Divine Touch</span>
+                <span class="track-edition">1/1</span>
+              </div>
+
+              <div class="track">
+                <span class="track-number">2/3</span>
+                <span class="track-title">Divine Dream</span>
+                <span class="track-edition">1/1</span>
+              </div>
+
+              <div class="track">
+                <span class="track-number">3/3</span>
+                <span class="track-title">Divine Universe</span>
+                <span class="track-edition">1/1</span>
+              </div>
+
+            </div>
+
+            <p>
+              No millions of streams. No mass access.
+              An entire musical trilogy for one collector.
             </p>
 
             <p class="music-statement">
-              One song. One piece. One human.
+              Three songs. One piece. One human.
             </p>
 
           </div>
@@ -498,8 +574,8 @@
 
             <p>
               1/1 handwritten brochure containing the
-              personalized lore of Divine and
-              handwritten lyrics to 'Divine Touch'.
+              personalized lore of Divine and handwritten
+              lyrics to 'Divine Touch'.
             </p>
 
           </div>
@@ -510,7 +586,11 @@
 
             <ul>
               <li>High-resolution artwork JPEG</li>
-              <li>Exclusive 1/1 vocal and instrumental music files</li>
+              <li>Complete exclusive 1/1 Divine Trilogy</li>
+              <li>
+                Original vocal and instrumental versions
+                of 'Divine Touch'
+              </li>
               <li>Digital lore and lyrics</li>
               <li>
                 Instructions for importing the music into
