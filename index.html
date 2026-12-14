@@ -1,789 +1,702 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Divine Touch — The One in Us</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --green: #39ff14;
-      --soft-green: #b4d6a9;
-      --muted: #72916a;
-      --line: #203b19;
-      --black: #000000;
-    }
-
-    html,
-    body {
-      min-height: 100%;
-      background: var(--black);
-    }
-
-    body {
-      color: var(--green);
-      font-family: "Courier New", Courier, monospace;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    main {
-      width: min(1240px, calc(100% - 48px));
-      margin: 0 auto;
-      padding: 20px 0 30px;
-    }
-
-    /* HEADER */
-
-    .brand {
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--green);
-    }
-
-    .brand-label {
-      font-size: 9px;
-      letter-spacing: .2em;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    h1 {
-      font-size: clamp(28px, 4vw, 44px);
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: -.06em;
-    }
-
-    .collection-title {
-      font-size: 19px;
-      font-weight: 400;
-      margin-top: 6px;
-      letter-spacing: -.03em;
-    }
-
-    /* ULTRA-COMPACT MANIFESTO */
-
-    .manifesto {
-      font-size: 9px;
-      line-height: 1.25;
-      color: var(--soft-green);
-      margin-bottom: 8px;
-    }
-
-    .manifesto p + p {
-      margin-top: 4px;
-    }
-
-    .manifesto .intro {
-      color: var(--green);
-      font-size: 10px;
-    }
-
-    .manifesto .final-paragraph {
-      color: var(--green);
-    }
-
-    /* COLLECTION HEADER */
-
-    .collection-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--green);
-      padding: 12px 0;
-    }
-
-    .collection-heading h2 {
-      font-size: clamp(15px, 2vw, 21px);
-      font-weight: 400;
-      letter-spacing: -.03em;
-    }
-
-    .collection-count {
-      font-size: 11px;
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    /* COMPACT TWO-COLUMN LEDGER */
-
-    .ledger-grid {
-      display: grid;
-      grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-      column-gap: 30px;
-    }
-
-    .ledger-column {
-      min-width: 0;
-    }
-
-    .ledger-header,
-    .piece {
-      display: grid;
-
-      grid-template-columns:
-        23px
-        52px
-        minmax(0, 1fr)
-        88px
-        18px;
-
-      align-items: center;
-      gap: 10px;
-    }
-
-    .ledger-header {
-      padding: 9px 4px;
-      border-bottom: 1px solid var(--line);
-      font-size: 9px;
-      letter-spacing: .06em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .piece {
-      min-height: 64px;
-      padding: 5px 4px;
-      border-bottom: 1px solid var(--line);
-      color: var(--green);
-      text-decoration: none;
-
-      transition:
-        background 120ms ease,
-        border-color 120ms ease;
-    }
-
-    .piece:hover,
-    .piece:focus-visible {
-      background: #081106;
-      border-bottom-color: var(--green);
-    }
-
-    .piece:focus-visible {
-      outline: 1px solid var(--green);
-    }
-
-    .number {
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    /* ARTWORK */
-
-    .art {
-      display: grid;
-      place-items: center;
-      width: 52px;
-      height: 52px;
-      overflow: hidden;
-      background: #080808;
-      border: 1px solid var(--line);
-    }
-
-    .art img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .art img[hidden] {
-      display: none;
-    }
-
-    .art-placeholder {
-      font-size: 8px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    /* ARTWORK DETAILS */
-
-    .details {
-      min-width: 0;
-    }
-
-    .name {
-      font-size: 14px;
-      line-height: 1.3;
-      text-transform: uppercase;
-      overflow-wrap: anywhere;
-    }
-
-    .collector {
-      display: block;
-      font-size: 10px;
-      line-height: 1.3;
-      margin-top: 4px;
-      overflow-wrap: anywhere;
-      color: var(--soft-green);
-    }
-
-    .available .collector {
-      color: var(--green);
-    }
-
-    .grail {
-      display: inline-block;
-      font-size: 9px;
-      color: var(--muted);
-      margin-left: 5px;
-    }
-
-    .price {
-      text-align: right;
-      font-size: 13px;
-      line-height: 1.3;
-      white-space: nowrap;
-    }
-
-    .acquired-label {
-      display: block;
-      font-size: 9px;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-
-    .owned .price {
-      color: var(--soft-green);
-      font-size: 12px;
-    }
-
-    .enter {
-      text-align: right;
-      font-size: 17px;
-      color: var(--muted);
-    }
-
-    .piece:hover .enter {
-      color: var(--green);
-      text-shadow: 0 0 8px var(--green);
-    }
-
-    /* FOOTER */
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid var(--line);
-      margin-top: 25px;
-      padding-top: 14px;
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    /* TABLET / SMALL LAPTOP */
-
-    @media (max-width: 1000px) {
-
-      .ledger-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .ledger-column + .ledger-column
-      .ledger-header {
-        display: none;
-      }
-
-      .ledger-header,
-      .piece {
-        grid-template-columns:
-          30px
-          52px
-          minmax(0, 1fr)
-          110px
-          20px;
-      }
-
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 600px) {
-
-      main {
-        width: calc(100% - 28px);
-        padding: 16px 0 24px;
-      }
-
-      .brand {
-        padding-bottom: 9px;
-        margin-bottom: 10px;
-      }
-
-      .brand-label {
-        font-size: 8px;
-        margin-bottom: 5px;
-      }
-
-      h1 {
-        font-size: clamp(26px, 7vw, 34px);
-      }
-
-      .collection-title {
-        font-size: 16px;
-        margin-top: 5px;
-      }
-
-      .manifesto {
-        font-size: 10px;
-        line-height: 1.3;
-        margin-bottom: 10px;
-      }
-
-      .manifesto .intro {
-        font-size: 11px;
-      }
-
-      .manifesto p + p {
-        margin-top: 4px;
-      }
-
-      .collection-heading {
-        padding: 10px 0;
-      }
-
-      .collection-heading h2 {
-        font-size: 15px;
-      }
-
-      .collection-count {
-        font-size: 10px;
-      }
-
-      .ledger-header,
-      .piece {
-        grid-template-columns:
-          18px
-          46px
-          minmax(0, 1fr)
-          74px
-          10px;
-
-        gap: 7px;
-        padding-left: 0;
-        padding-right: 0;
-      }
-
-      .ledger-header {
-        font-size: 8px;
-      }
-
-      .piece {
-        min-height: 58px;
-      }
-
-      .art {
-        width: 46px;
-        height: 46px;
-      }
-
-      .number {
-        font-size: 10px;
-      }
-
-      .name {
-        font-size: 12px;
-      }
-
-      .collector {
-        font-size: 9px;
-        margin-top: 3px;
-      }
-
-      .price {
-        font-size: 11px;
-      }
-
-      .owned .price {
-        font-size: 11px;
-      }
-
-      .grail {
-        font-size: 8px;
-        margin-left: 2px;
-      }
-
-      .enter {
-        font-size: 13px;
-      }
-
-      .acquired-label {
-        font-size: 8px;
-      }
-
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        transition: none !important;
-      }
-    }
-
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divine Touch — The One in Us</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --green: #39ff14;
+  --soft-green: #b4d6a9;
+  --muted: #72916a;
+  --line: #203b19;
+  --thumb: 56px;
+  --columns: 24px var(--thumb) minmax(0,1fr) 96px 14px;
+  --gap: 12px;
+}
+
+body {
+  background: #000;
+  color: var(--green);
+  font-family: "Courier New", Courier, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  width: min(1120px, calc(100% - 64px));
+  margin: auto;
+  padding: 28px 0 26px;
+}
+
+/* HEADER */
+
+.brand {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--green);
+}
+
+h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+.collection-title {
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 400;
+  margin-top: 7px;
+  letter-spacing: -.035em;
+}
+
+/* MANIFESTO */
+
+.manifesto {
+  display: grid;
+  grid-template-columns: minmax(0,1.35fr) minmax(0,1fr);
+  column-gap: 32px;
+  row-gap: 7px;
+  padding: 19px 0 21px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--soft-green);
+}
+
+.manifesto p {
+  min-width: 0;
+}
+
+.manifesto .intro {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--green);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.manifesto p:nth-child(2) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.manifesto p:nth-child(3) {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.music-tiers {
+  grid-column: 2;
+  grid-row: 1 / 5;
+  align-self: center;
+  border-left: 1px solid var(--line);
+  padding: 6px 0 6px 20px;
+  display: grid;
+  gap: 9px;
+}
+
+.music-tiers span {
+  display: block;
+}
+
+.final-paragraph {
+  grid-column: 1;
+  grid-row: 4;
+  color: var(--green);
+  margin-top: 3px;
+}
+
+/* LEDGER */
+
+#ledger {
+  border-top: 1px solid var(--green);
+}
+
+.ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  column-gap: 32px;
+}
+
+.ledger-column {
+  min-width: 0;
+}
+
+.ledger-header,
+.piece {
+  display: grid;
+  grid-template-columns: var(--columns);
+  align-items: center;
+  gap: var(--gap);
+}
+
+.ledger-header {
+  padding: 11px 3px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: .045em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.piece {
+  min-height: 70px;
+  padding: 7px 3px;
+  border-bottom: 1px solid var(--line);
+  color: var(--green);
+  text-decoration: none;
+  transition: background 120ms ease,
+              border-color 120ms ease;
+}
+
+.piece:hover,
+.piece:focus-visible {
+  background: #081106;
+  border-bottom-color: var(--green);
+}
+
+.piece:focus-visible {
+  outline: 1px solid var(--green);
+  outline-offset: 2px;
+}
+
+.number {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ARTWORK */
+
+.art {
+  display: grid;
+  place-items: center;
+  width: var(--thumb);
+  height: var(--thumb);
+  overflow: hidden;
+  background: #080808;
+  border: 1px solid var(--line);
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.art img[hidden],
+.art-placeholder[hidden] {
+  display: none;
+}
+
+.art-placeholder {
+  font-size: 9px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* DETAILS */
+
+.details {
+  min-width: 0;
+}
+
+.name {
+  font-size: 15px;
+  line-height: 1.25;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.collector {
+  display: block;
+  font-size: 11px;
+  line-height: 1.3;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  color: var(--soft-green);
+}
+
+.available .collector {
+  color: var(--green);
+}
+
+.grail {
+  display: inline-block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.price {
+  text-align: right;
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.acquired-label {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.owned .price {
+  color: var(--soft-green);
+  font-size: 13px;
+}
+
+.enter {
+  text-align: right;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.piece:hover .enter {
+  color: var(--green);
+  text-shadow: 0 0 8px var(--green);
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 23px;
+  padding-top: 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* TABLET */
+
+@media (max-width: 940px) {
+  main {
+    width: min(720px, calc(100% - 48px));
+  }
+
+  .ledger-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ledger-column + .ledger-column .ledger-header {
+    display: none;
+  }
+
+  .manifesto {
+    column-gap: 22px;
+    grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
+  }
+
+  .music-tiers {
+    padding-left: 16px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  :root {
+    --thumb: 46px;
+    --columns: 18px var(--thumb) minmax(0,1fr) 75px 10px;
+    --gap: 8px;
+  }
+
+  main {
+    width: calc(100% - 32px);
+    padding: 20px 0 24px;
+  }
+
+  .brand {
+    padding-bottom: 12px;
+  }
+
+  h1 {
+    font-size: clamp(30px, 8vw, 39px);
+  }
+
+  .collection-title {
+    font-size: 18px;
+    margin-top: 6px;
+  }
+
+  .manifesto {
+    display: block;
+    font-size: 12px;
+    line-height: 1.55;
+    padding: 15px 0 18px;
+  }
+
+  .manifesto .intro {
+    font-size: 13px;
+  }
+
+  .manifesto p + p {
+    margin-top: 8px;
+  }
+
+  .manifesto .music-tiers {
+    margin-top: 13px;
+    padding: 3px 0 3px 12px;
+    gap: 5px;
+  }
+
+  .manifesto .final-paragraph {
+    margin-top: 12px;
+  }
+
+  .ledger-header,
+  .piece {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .ledger-header {
+    font-size: 9px;
+  }
+
+  .piece {
+    min-height: 60px;
+    padding-block: 6px;
+  }
+
+  .number {
+    font-size: 10px;
+  }
+
+  .name {
+    font-size: 13px;
+  }
+
+  .collector {
+    font-size: 10px;
+    margin-top: 3px;
+  }
+
+  .price,
+  .owned .price {
+    font-size: 12px;
+  }
+
+  .grail {
+    font-size: 9px;
+    margin-left: 2px;
+  }
+
+  .enter {
+    font-size: 13px;
+  }
+
+  .acquired-label {
+    font-size: 9px;
+  }
+
+  footer {
+    margin-top: 18px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --thumb: 42px;
+    --gap: 6px;
+    --columns: 16px var(--thumb) minmax(0,1fr) 72px 9px;
+  }
+
+  main {
+    width: calc(100% - 24px);
+  }
+
+  .ledger-header {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
 </head>
 
 <body>
+<main>
 
-  <main>
+  <header class="brand">
+    <h1>DIVINE TOUCH</h1>
+    <h2 class="collection-title">The One in Us . . .</h2>
+  </header>
 
-    <header class="brand">
+  <section class="manifesto">
 
-      <div class="brand-label">
-      </div>
+    <p class="intro">
+      Introducing 'The One in Us...': 15 1/1 collector experiences.
+    </p>
 
-      <h1>DIVINE TOUCH</h1>
+    <p>
+      Every experience includes a full audiovisual universe spanning art, music and storytelling.
+    </p>
 
-      <h2 class="collection-title">
-        The One in Us . . .
-      </h2>
+    <p>
+      The One in Us explores fifteen individual human archetypes that together make up humanity.
+    </p>
 
-    </header>
+    <p class="music-tiers">
+      <span>Experiences 1-10 feature one song</span>
+      <span>Experiences 11-14 feature 1/1 songs each</span>
+      <span>Experience 15 features a musical trilogy suite</span>
+    </p>
 
-    <!-- MANIFESTO -->
-
-    <section class="manifesto">
-
-      <p class="intro">
-        Introducing 'The One in Us...': 15 1/1 collector experiences.
-      </p>
-
-      <p>
-        Every experience includes a full audiovisual universe spanning art, music and storytelling.
-      </p>
-
-      <p>
-       The One in Us explores fifteen individual human archetypes that together make up humanity.
-      </p>
-
-      <p>
-        Experiences 1-10 feature one song
-        Experiences 11-14 feature 1/1 songs each
-        Experience 15 features a musical trilogy suite
-      </p>
-
-      <p class="final-paragraph">
+    <p class="final-paragraph">
       We are one, we are Divine.
-      </p>
+    </p>
 
-    </section>
+  </section>
 
-    <!-- LEDGER -->
+  <section id="ledger" aria-label="Genesis collection ledger">
 
-    <section id="ledger" aria-label="Genesis collection ledger">
+    <div class="ledger-grid">
 
-      <div class="collection-heading">
-
+      <div class="ledger-column" id="ledger-left">
+        <div class="ledger-header">
+          <span>#</span>
+          <span>Art</span>
+          <span>Artifact / Collector</span>
+          <span style="text-align:right;">Price</span>
+          <span></span>
+        </div>
       </div>
 
-      <div class="ledger-grid">
-
-        <div class="ledger-column" id="ledger-left">
-
-          <div class="ledger-header">
-            <span>#</span>
-            <span>Art</span>
-            <span>Artifact / Collector</span>
-            <span style="text-align: right;">Price</span>
-            <span></span>
-          </div>
-
+      <div class="ledger-column" id="ledger-right">
+        <div class="ledger-header">
+          <span>#</span>
+          <span>Art</span>
+          <span>Artifact / Collector</span>
+          <span style="text-align:right;">Price</span>
+          <span></span>
         </div>
-
-        <div class="ledger-column" id="ledger-right">
-
-          <div class="ledger-header">
-            <span>#</span>
-            <span>Art</span>
-            <span>Artifact / Collector</span>
-            <span style="text-align: right;">Price</span>
-            <span></span>
-          </div>
-
-        </div>
-
       </div>
 
-    </section>
+    </div>
 
-    <footer>
-      <span>DIVINE TOUCH</span>
-    </footer>
+  </section>
 
-  </main>
+  <footer>
+    <span>DIVINE TOUCH</span>
+  </footer>
 
-  <script>
+</main>
 
-    const pieces = [
+<script>
+const pieces = [
+  {
+    number: "01",
+    name: "The Original",
+    price: "0.12 ETH",
+    collector: "",
+    status: "available",
+    artifactLink: "the-original.html",
+    image: "the-original.jpg"
+  },
+  {
+    number: "02",
+    name: "The Outsider",
+    price: "0.04 ETH",
+    collector: "jp_moregainz",
+    status: "owned",
+    artifactLink: "the-outsider.html",
+    image: "the-outsider.jpg"
+  },
+  {
+    number: "03",
+    name: "The Durag",
+    price: "0.04 ETH",
+    collector: "ernestoasch.eth",
+    status: "owned",
+    artifactLink: "the-durag.html",
+    image: "the-durag.jpg"
+  },
+  {
+    number: "04",
+    name: "The Cop",
+    price: "0.04 ETH",
+    collector: "wallet hidden",
+    status: "owned",
+    artifactLink: "the-cop.html",
+    image: "the-cop.jpg"
+  },
+  {
+    number: "05",
+    name: "The Fez",
+    price: "0.04 ETH",
+    collector: "metuka.eth",
+    status: "owned",
+    artifactLink: "the-fez.html",
+    image: "the-fez.jpg"
+  },
+  {
+    number: "06",
+    name: "Grassy Knoll",
+    price: "0.19 ETH",
+    collector: "",
+    status: "available",
+    artifactLink: "grassy-knoll.html",
+    image: "grassy-knoll.jpg"
+  },
+  {
+    number: "07",
+    name: "Rasta",
+    price: "0.19 ETH",
+    collector: "",
+    status: "available",
+    artifactLink: "rasta.html",
+    image: "rasta.jpg"
+  },
+  {
+    number: "08",
+    name: "GoldMouth",
+    price: "0.19 ETH",
+    collector: "",
+    status: "available",
+    artifactLink: "goldmouth.html",
+    image: "goldmouth.jpg"
+  },
+  {
+    number: "09",
+    name: "Cuban Link",
+    price: "0.19 ETH",
+    collector: "",
+    status: "available",
+    artifactLink: "cuban-link.html",
+    image: "cuban-link.jpg"
+  },
+  {
+    number: "10",
+    name: "The Player",
+    price: "0.19 ETH",
+    collector: "PeterParkerNFTT",
+    status: "owned",
+    artifactLink: "the-player.html",
+    image: "the-player.jpg"
+  },
+  {
+    number: "11",
+    name: "The Fugitive",
+    price: "0.41 ETH",
+    collector: "",
+    status: "available",
+    artifactLink: "fugitive.html",
+    image: "the-fugitive.jpg"
+  },
+  {
+    number: "12",
+    name: "Underwater",
+    price: "0.41 ETH",
+    collector: "",
+    status: "available",
+    artifactLink: "underwater.html",
+    image: "underwater.jpg"
+  },
+  {
+    number: "13",
+    name: "The Artist",
+    price: "0.41 ETH",
+    collector: "",
+    status: "available",
+    artifactLink: "the-artist.html",
+    image: "the-artist.jpg"
+  },
+  {
+    number: "14",
+    name: "Galactic",
+    price: "0.55 ETH",
+    collector: "adamweitsman.eth",
+    status: "owned",
+    artifactLink: "galactic.html",
+    image: "galactic.jpg"
+  },
+  {
+    number: "15",
+    name: "Divine",
+    price: "0.55 ETH",
+    collector: "",
+    status: "available",
+    artifactLink: "divine.html",
+    image: "divine.jpg"
+  }
+];
 
-      {
-        number: "01",
-        name: "The Original",
-        price: "0.12 ETH",
-        collector: "",
-        status: "available",
-        artifactLink: "the-original.html",
-        image: "the-original.jpg"
-      },
+const leftLedger = document.getElementById("ledger-left");
+const rightLedger = document.getElementById("ledger-right");
 
-      {
-        number: "02",
-        name: "The Outsider",
-        price: "0.04 ETH",
-        collector: "jp_moregainz",
-        status: "owned",
-        artifactLink: "the-outsider.html",
-        image: "the-outsider.jpg"
-      },
+pieces.forEach((piece, index) => {
 
-      {
-        number: "03",
-        name: "The Durag",
-        price: "0.04 ETH",
-        collector: "ernestoasch.eth",
-        status: "owned",
-        artifactLink: "the-durag.html",
-        image: "the-durag.jpg"
-      },
+  const element = document.createElement("a");
+  const isGrail = Number(piece.number) >= 11;
 
-      {
-        number: "04",
-        name: "The Cop",
-        price: "0.04 ETH",
-        collector: "wallet hidden",
-        status: "owned",
-        artifactLink: "the-cop.html",
-        image: "the-cop.jpg"
-      },
+  element.className = `piece ${piece.status}`;
+  element.href = piece.artifactLink;
 
-      {
-        number: "05",
-        name: "The Fez",
-        price: "0.04 ETH",
-        collector: "metuka.eth",
-        status: "owned",
-        artifactLink: "the-fez.html",
-        image: "the-fez.jpg"
-      },
+  element.innerHTML = `
+    <span class="number">${piece.number}</span>
 
-      {
-        number: "06",
-        name: "Grassy Knoll",
-        price: "0.19 ETH",
-        collector: "",
-        status: "available",
-        artifactLink: "grassy-knoll.html",
-        image: "grassy-knoll.jpg"
-      },
+    <span class="art">
+      <span class="art-placeholder" hidden>[ART]</span>
+      <img
+        alt="${piece.name} — Divine Touch"
+        loading="lazy"
+        decoding="async"
+      >
+    </span>
 
-      {
-        number: "07",
-        name: "Rasta",
-        price: "0.19 ETH",
-        collector: "",
-        status: "available",
-        artifactLink: "rasta.html",
-        image: "rasta.jpg"
-      },
+    <span class="details">
+      <span class="name">
+        ${piece.name}
+        ${isGrail ? '<span class="grail">[GRAIL]</span>' : ''}
+      </span>
 
-      {
-        number: "08",
-        name: "GoldMouth",
-        price: "0.19 ETH",
-        collector: "",
-        status: "available",
-        artifactLink: "goldmouth.html",
-        image: "goldmouth.jpg"
-      },
+      <span class="collector">
+        ${piece.status === "available"
+          ? "● AVAILABLE"
+          : piece.collector}
+      </span>
+    </span>
 
-      {
-        number: "09",
-        name: "Cuban Link",
-        price: "0.19 ETH",
-        collector: "",
-        status: "available",
-        artifactLink: "cuban-link.html",
-        image: "cuban-link.jpg"
-      },
+    <span class="price">
+      ${piece.status === "owned"
+        ? '<span class="acquired-label">acquired at</span>'
+        : ''}
+      ${piece.price}
+    </span>
 
-      {
-        number: "10",
-        name: "The Player",
-        price: "0.19 ETH",
-        collector: "PeterParkerNFTT",
-        status: "owned",
-        artifactLink: "the-player.html",
-        image: "the-player.jpg"
-      },
+    <span class="enter" aria-hidden="true">&gt;</span>
+  `;
 
-      {
-        number: "11",
-        name: "The Fugitive",
-        price: "0.41 ETH",
-        collector: "",
-        status: "available",
-        artifactLink: "fugitive.html",
-        image: "the-fugitive.jpg"
-      },
+  const img = element.querySelector("img");
 
-      {
-        number: "12",
-        name: "Underwater",
-        price: "0.41 ETH",
-        collector: "",
-        status: "available",
-        artifactLink: "underwater.html",
-        image: "underwater.jpg"
-      },
+  img.addEventListener("error", () => {
+    img.hidden = true;
+    element.querySelector(".art-placeholder").hidden = false;
+  });
 
-      {
-        number: "13",
-        name: "The Artist",
-        price: "0.41 ETH",
-        collector: "",
-        status: "available",
-        artifactLink: "the-artist.html",
-        image: "the-artist.jpg"
-      },
+  img.src = "the-one-in-us-art/" + piece.image;
 
-      {
-        number: "14",
-        name: "Galactic",
-        price: "0.55 ETH",
-        collector: "adamweitsman.eth",
-        status: "owned",
-        artifactLink: "galactic.html",
-        image: "galactic.jpg"
-      },
+  if (index < 8) {
+    leftLedger.appendChild(element);
+  } else {
+    rightLedger.appendChild(element);
+  }
 
-      {
-        number: "15",
-        name: "Divine",
-        price: "0.55 ETH",
-        collector: "",
-        status: "available",
-        artifactLink: "divine.html",
-        image: "divine.jpg"
-      }
-
-    ];
-
-    const leftLedger =
-      document.getElementById("ledger-left");
-
-    const rightLedger =
-      document.getElementById("ledger-right");
-
-    const availableCount = pieces.filter(
-      piece => piece.status === "available"
-    ).length;
-
-    document.getElementById(
-      "availability-count"
-    ).textContent =
-      `${availableCount}/${pieces.length} AVAILABLE`;
-
-    pieces.forEach((piece, index) => {
-
-      const element = document.createElement("a");
-
-      const isGrail = Number(piece.number) >= 11;
-
-      element.className = `piece ${piece.status}`;
-
-      element.href = piece.artifactLink;
-
-      element.innerHTML = `
-
-        <span class="number">
-          ${piece.number}
-        </span>
-
-        <span class="art">
-
-          <span class="art-placeholder" hidden>
-            [ART]
-          </span>
-
-          <img
-            alt="${piece.name} — Divine Touch"
-            loading="lazy"
-            decoding="async"
-          >
-
-        </span>
-
-        <span class="details">
-
-          <span class="name">
-            ${piece.name}
-
-            ${isGrail
-              ? '<span class="grail">[GRAIL]</span>'
-              : ''}
-          </span>
-
-          <span class="collector">
-
-            ${piece.status === "available"
-              ? "● AVAILABLE"
-              : piece.collector}
-
-          </span>
-
-        </span>
-
-        <span class="price">
-
-          ${piece.status === "owned"
-            ? '<span class="acquired-label">acquired at</span>'
-            : ''}
-
-          ${piece.price}
-
-        </span>
-
-        <span class="enter" aria-hidden="true">
-          &gt;
-        </span>
-
-      `;
-
-      const img = element.querySelector("img");
-
-      img.addEventListener("error", () => {
-
-        img.hidden = true;
-
-        element.querySelector(
-          ".art-placeholder"
-        ).hidden = false;
-
-      });
-
-      img.src =
-        "the-one-in-us-art/" + piece.image;
-
-      if (index < 8) {
-        leftLedger.appendChild(element);
-      } else {
-        rightLedger.appendChild(element);
-      }
-
-    });
-
-  </script>
+});
+</script>
 
 </body>
 </html>
