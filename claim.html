@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Claim Your Blockchain Collectible — Divine Touch</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green: #39ff14;
+      --soft-green: #b4d6a9;
+      --muted: #72916a;
+      --line: #203b19;
+    }
+    html, body { width: 100%; min-height: 100%; background: #000; }
+    body { font-family: "Courier New", Courier, monospace; color: var(--green); }
+    .page { width: min(1150px, calc(100% - 64px)); margin: 0 auto; padding: 26px 0 35px; }
+    .navigation { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--line); margin-bottom: 30px; font-size: 11px; letter-spacing: .06em; }
+    .back { color: var(--green); text-decoration: none; }
+    .back:hover { text-shadow: 0 0 8px var(--green); }
+    .brand { color: var(--muted); }
+    .claim { max-width: 650px; margin: clamp(55px, 10vh, 105px) auto clamp(55px, 10vh, 105px); }
+    .edition { color: var(--muted); font-size: 11px; letter-spacing: .12em; margin-bottom: 8px; }
+    .name { font-size: clamp(28px, 4vw, 48px); font-weight: 400; letter-spacing: -.06em; line-height: 1.1; text-transform: uppercase; margin-bottom: 14px; }
+    .description { color: var(--soft-green); font-size: 14px; line-height: 1.65; margin-bottom: 26px; }
+    .section-title { font-size: 15px; font-weight: 400; letter-spacing: .05em; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .package-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .package-item h3 { font-size: 13px; font-weight: 400; text-transform: uppercase; margin-bottom: 5px; }
+    .package-item p { color: var(--soft-green); font-size: 12px; line-height: 1.65; overflow-wrap: anywhere; }
+    .action { margin-top: 24px; }
+    .purchase { display: inline-block; padding: 13px 17px; background: var(--green); border: 1px solid var(--green); color: #000; text-decoration: none; text-align: center; font-size: 12px; font-weight: bold; line-height: 1.4; transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease; }
+    .purchase:hover { background: #000; color: var(--green); box-shadow: 0 0 15px rgba(57, 255, 20, .15); }
+    .purchase:focus-visible, .back:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    .note { margin-top: 16px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+    footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; letter-spacing: .05em; }
+    @media (max-width: 750px) {
+      .page { width: calc(100% - 32px); padding: 18px 0 25px; }
+      .navigation { font-size: 10px; margin-bottom: 20px; }
+      .claim { margin: 42px auto 55px; }
+      .name { font-size: 34px; }
+      .description { font-size: 13px; }
+      .purchase { font-size: 11px; padding: 11px 12px; }
+      footer { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="navigation" aria-label="Main navigation">
+      <a class="back" href="index.html">&larr; THE ONE IN US</a>
+      <span class="brand">DIVINE TOUCH / 0712333</span>
+    </nav>
+    <section class="claim" aria-labelledby="claim-title">
+      <p class="edition">GENESIS / COLLECTOR EXPERIENCE / 0712333</p>
+      <h1 class="name" id="claim-title">Welcome, Collector.</h1>
+      <p class="description">Thank you for choosing Divine Touch. To receive the exclusive 1/1 Blockchain Collectible included with your Collector Experience, follow the instructions below.</p>
+      <h2 class="section-title">CLAIM YOUR BLOCKCHAIN COLLECTIBLE</h2>
+      <div class="package-item">
+        <h3>01 / Purchase reference</h3>
+        <p>Locate your Square order or payment reference in your purchase confirmation or digital receipt. Keep it private.</p>
+      </div>
+      <div class="package-item">
+        <h3>02 / Contact Divine Touch</h3>
+        <p>Send a private message to @DivineTouchETH on X with the name of your Collector Experience, your purchase reference and your public Ethereum wallet address.</p>
+      </div>
+      <div class="package-item">
+        <h3>03 / Verification &amp; delivery</h3>
+        <p>Once your purchase and claim are verified, Divine Touch will arrange the transfer of your 1/1 Blockchain Collectible. Your physical package will be shipped separately to the address provided at checkout.</p>
+      </div>
+      <div class="action">
+        <a class="purchase" href="https://x.com/DivineTouchETH" target="_blank" rel="noopener noreferrer">CONTACT DIVINE TOUCH ON X &nearr;</a>
+      </div>
+      <p class="note">Never share your wallet recovery phrase, private key or card details. No wallet connection is required on this page. All claims are subject to purchase verification.</p>
+    </section>
+    <footer>
+      <span>DIVINE TOUCH</span>
+      <span>ETHEREUM / GENESIS / 0712333</span>
+    </footer>
+  </main>
+</body>
+</html>
