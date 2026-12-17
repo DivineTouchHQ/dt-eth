@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -73,6 +72,7 @@
       grid-template-columns:
         minmax(0, .9fr)
         minmax(0, 1.1fr);
+
       align-items: start;
       gap: clamp(30px, 5vw, 65px);
     }
@@ -148,57 +148,12 @@
       letter-spacing: -.04em;
     }
 
-    .acquired-label {
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: .1em;
-      margin-bottom: 5px;
-    }
-
-    .status {
-      font-size: 10px;
-      letter-spacing: .1em;
-      margin-top: 6px;
-      color: var(--soft-green);
-    }
-
-    .collector {
-      font-size: 12px;
-      margin-top: 5px;
-      overflow-wrap: anywhere;
-    }
-
-    .purchase {
-      display: inline-block;
-      padding: 13px 17px;
-      background: transparent;
-      border: 1px solid var(--green);
-      color: var(--green);
-      text-decoration: none;
-      text-align: center;
-      font-size: 12px;
-      font-weight: bold;
-      line-height: 1.4;
-
-      transition:
-        background 150ms ease,
-        color 150ms ease,
-        box-shadow 150ms ease;
-    }
-
-    .purchase:hover {
-      background: var(--green);
-      color: #000;
-      box-shadow: 0 0 15px rgba(57, 255, 20, .15);
-    }
-
-    .purchase:focus-visible,
     .back:focus-visible {
       outline: 2px solid var(--green);
       outline-offset: 4px;
     }
 
-    /* COLLECTOR PACKAGE */
+    /* COLLECTOR EXPERIENCE */
 
     .section-title {
       font-size: 15px;
@@ -323,11 +278,6 @@
         margin-bottom: 18px;
       }
 
-      .purchase {
-        font-size: 11px;
-        padding: 11px 12px;
-      }
-
       .price {
         font-size: 24px;
       }
@@ -367,7 +317,7 @@
       </a>
 
       <span class="brand">
-        DIVINE TOUCH / 0712333
+        DIVINE TOUCH
       </span>
 
     </nav>
@@ -396,7 +346,7 @@
       <section class="info">
 
         <p class="edition">
-          GENESIS / 05 OF 15 / 1 OF 1
+          05 / 15
         </p>
 
         <h1 class="name">
@@ -407,43 +357,20 @@
           The one in us that embraces new culture.
         </p>
 
-        <!-- ACQUISITION AND COLLECTOR -->
+        <!-- SOLD OUT -->
 
         <div class="acquisition">
 
-          <div>
-
-            <p class="acquired-label">
-              ACQUISITION VALUE
-            </p>
-
-            <p class="price">0.04 ETH</p>
-
-            <p class="status">● COLLECTED</p>
-
-            <p class="collector">
-              metuka.eth
-            </p>
-
-          </div>
-
-          <a
-            class="purchase"
-            href="https://opensea.io/item/ethereum/0x4dd10f30e6a7883873ccae0c495f4a7e236ad924/7"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            VIEW ON OPENSEA ↗
-          </a>
+          <p class="price">SOLD OUT</p>
 
         </div>
 
-        <!-- COLLECTOR PACKAGE -->
+        <!-- COLLECTOR EXPERIENCE -->
 
         <section class="package">
 
           <h2 class="section-title">
-            THE COLLECTOR PACKAGE
+            A COLLECTOR EXPERIENCE LIKE NO OTHER
           </h2>
 
           <div class="package-item">
@@ -451,7 +378,7 @@
             <h3>01 / Artwork</h3>
 
             <ul>
-              <li>1/1 The Fez NFT</li>
+              <li>1/1 The Fez blockchain collectible</li>
               <li>
                 1/1 hand-signed physical canvas artwork
                 of The Fez
@@ -497,9 +424,8 @@
                 Apple Music or Spotify for personal listening
               </li>
               <li>
-                On-chain provenance records for the artwork,
-                music, physical items and all other
-                components of the collector package
+                Blockchain records for all components of
+                the collector experience.
               </li>
             </ul>
 
@@ -526,7 +452,6 @@
 
     <footer>
       <span>DIVINE TOUCH</span>
-      <span>ETHEREUM / GENESIS / 05</span>
     </footer>
 
   </main>
